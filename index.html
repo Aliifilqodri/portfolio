@@ -744,6 +744,7 @@
         display: grid;
         grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
         gap: 46px 34px;
+        align-items: start;
         padding-top: 8px;
         margin-bottom: 40px;
       }
@@ -849,8 +850,13 @@
         padding: 12px 4px 0;
       }
       .pi h3 {
-        margin: 0 0 2px;
-        font: 700 27px/1.05 var(--f-hand);
+        margin: 0 0 4px;
+        font: 700 26px/1.1 var(--f-hand);
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        overflow-wrap: anywhere;
       }
       .pi p {
         margin: 0;
@@ -923,6 +929,7 @@
         display: grid;
         grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
         gap: 46px 30px;
+        align-items: start;
         padding-top: 8px;
         margin-bottom: 40px;
       }
@@ -934,6 +941,17 @@
         aspect-ratio: 3/4;
         background: #e8e3d8;
         overflow: hidden;
+        display: grid;
+        place-items: center;
+      }
+      .kci {
+        font: 400 32px var(--f-mark);
+        color: #c4bcad;
+        transform: rotate(-8deg);
+      }
+      .kc img {
+        position: absolute;
+        inset: 0;
       }
       .kc img,
       .kc iframe {
@@ -959,10 +977,20 @@
         padding: 12px 4px 0;
       }
       .kn h3 {
-        margin: 0 0 2px;
-        font: 700 26px/1.05 var(--f-hand);
+        margin: 0 0 4px;
+        font: 700 24px/1.1 var(--f-hand);
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        overflow-wrap: anywhere;
       }
       .kn p {
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        overflow-wrap: anywhere;
         margin: 0 0 12px;
         font-size: 13.5px;
         color: #6f675b;
@@ -1563,25 +1591,57 @@
         box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
         cursor: pointer;
       }
+      .mm {
+        position: relative;
+        padding: 26px 64px 0;
+        text-align: center;
+      }
       .mm img {
-        display: block;
-        width: calc(100% - 28px);
-        margin: 14px 14px 0;
+        display: inline-block;
+        width: auto;
+        max-width: 100%;
+        max-height: min(50vh, 440px);
+        margin: 0;
+        background: #fff;
+        border: 10px solid var(--polar);
+        border-bottom-width: 30px;
+        box-shadow: 0 16px 26px -14px rgba(0, 0, 0, 0.55);
+        transform: rotate(-1.2deg);
       }
       .mm img.gt {
-        width: 200px;
-        max-width: 42%;
-        margin: 14px 24px 0;
-        border: 6px solid var(--polar);
+        position: absolute;
+        right: 34px;
+        bottom: -22px;
+        z-index: 2;
+        max-width: 38%;
+        max-height: 150px;
+        border-width: 6px 6px 18px;
+        transform: rotate(5deg);
         cursor: zoom-in;
       }
       .mm img.gt.big {
-        width: auto;
-        max-width: calc(100% - 48px);
+        position: relative;
+        right: auto;
+        bottom: auto;
+        max-width: 100%;
+        max-height: 70vh;
+        margin-top: 18px;
+        transform: none;
         cursor: zoom-out;
       }
+      .mm iframe {
+        border: 0;
+      }
       .mb {
-        padding: 18px 26px 28px;
+        padding: 30px 26px 28px;
+      }
+      @media (max-width: 600px) {
+        .mm {
+          padding: 56px 16px 0;
+        }
+        .mm img.gt {
+          right: 14px;
+        }
       }
       .mb .tg {
         display: inline-block;
@@ -1593,8 +1653,9 @@
         transform: rotate(-2deg);
       }
       .mb h3 {
-        margin: 6px 0 10px;
-        font: 400 clamp(28px, 4vw, 38px) / 1.15 var(--f-mark);
+        margin: 6px 0 12px;
+        font: 400 clamp(24px, 3.2vw, 32px) / 1.25 var(--f-mark);
+        overflow-wrap: anywhere;
       }
       .mb h4 {
         margin: 16px 0 6px;
@@ -4133,6 +4194,9 @@
                   ),
                   wp = /wattpad/i.test((k.platform || "") + (k.link || ""));
                 var cv = h("div", { c: "kc" }, [
+                  h("span", { c: "kci", "aria-hidden": "true" }, [
+                    k.platform || (m ? "TikTok" : wp ? "Wattpad" : "Konten"),
+                  ]),
                   img(k.gambar, k.judul),
                   h("span", { c: "kp" }, [
                     k.platform || (m ? "TikTok" : wp ? "Wattpad" : "Konten"),
